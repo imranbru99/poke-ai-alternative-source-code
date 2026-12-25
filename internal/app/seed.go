@@ -169,6 +169,6 @@ func Seed(a *platform.App, ws, owner int64) error {
 		}
 	}
 	a.Meter(ws, "looks", 214)
-	_, err = a.DB.Insert("posts", Row{"slug": "quiet-is-the-normal-case", "title": "Quiet is the normal case", "summary": "Why Elbow treats a needless message as a bug.", "body": "A tool that watches something for you has two ways to fail. It can miss the thing, or it can tell you so often that you stop reading.\n\nMost tools only guard against the first one. Elbow treats both as bugs.\n\n## Three rules that help\n\n- Give each watcher a reason in your own words. When you cannot find one, you do not need the watcher.\n- Let everything that can wait go into the daily summary.\n- Press “less of this” early. It takes one second and it lasts.\n", "created_at": ago(96 * time.Hour), "published": 1})
+	_, err = a.DB.Insert("posts", Row{"slug": "quiet-is-the-normal-case", "title": "Quiet is the normal case", "summary": "Why Elbow treats a needless message as a bug.", "body": "A tool that watches something for you has two ways to fail. It can miss the thing, or it can tell you so often that you stop reading.\n\nMost tools only guard against the first one. Elbow treats both as bugs.\n\nThree rules help.\n\nGive each watcher a reason in your own words. When you cannot find one, you do not need the watcher.\n\nLet everything that can wait go into the daily summary.\n\nPress “less of this” early. It takes one second and it lasts.", "created_at": ago(96 * time.Hour), "published": 1})
 	return err
 }
