@@ -23,3 +23,4 @@ aside{border-right:0}aside nav a.on{background:var(--ink)}.brand img{border-radi
 @media(max-width:1000px){.talk{grid-template-columns:1fr}.rail{position:static;grid-row:1}.rail section:not(.calmbox){display:none}.calmbox dl{display:none}.calmbox{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:13px 16px}.calmbox h3,.calmbox p{margin:0}.count b{font-size:1.1rem}.calmbox a{justify-self:end}}
 @media(max-width:860px){.hero .wrap,.split,.three{grid-template-columns:1fr}.hero{padding:40px 0 48px;border-radius:0 0 30px 30px}.w{grid-template-columns:1fr;gap:3px}.log li,.log.big li{grid-template-columns:1fr;gap:2px}.say .btn span{display:none}.field{background-size:19px 19px;max-width:100%;overflow:hidden}.b,.b-nudge,.b-digest,.b-bundle{max-width:96%}}
 .form input,.form select,.form textarea{font-weight:400}.b .pre{margin-bottom:0}
+.pub main .page>h2{margin-top:1.6em}

@@ -13,6 +13,12 @@ func Seed(a *platform.App, ws, owner int64) error {
 	e := newEngine(a)
 	now := time.Now()
 	ago := func(d time.Duration) int64 { return now.Add(-d).Unix() }
+	// the next 19:00, as the demo thread says
+	day := now.UTC()
+	evening := time.Date(day.Year(), day.Month(), day.Day(), 19, 0, 0, 0, time.UTC)
+	if !evening.After(now) {
+		evening = evening.AddDate(0, 0, 1)
+	}
 	e.calm(ws, owner)
 	if _, err := a.DB.Run("UPDATE calm SET quiet_from='',quiet_to='',max_day=6 WHERE user_id=?", owner); err != nil {
 		return err
@@ -131,7 +137,7 @@ func Seed(a *platform.App, ws, owner int64) error {
 	if _, err := event(found{w: "Framework releases", title: "Version 4.3 is out", state: "digest", why: "It waits for the daily summary, because you wanted less of this.", facts: []look.Item{{Title: "Version 4.3 is out"}}, at: 20 * time.Minute}, n, 0); err != nil {
 		return err
 	}
-	if _, err := a.DB.Insert("reminders", Row{"workspace_id": ws, "user_id": owner, "text": "Kiln price", "due_at": now.Add(9 * time.Hour).Unix(), "created_at": ago(188 * time.Minute)}); err != nil {
+	if _, err := a.DB.Insert("reminders", Row{"workspace_id": ws, "user_id": owner, "text": "Kiln price", "due_at": evening.Unix(), "created_at": ago(188 * time.Minute)}); err != nil {
 		return err
 	}
 	for _, j := range []struct {
